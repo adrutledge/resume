@@ -1,0 +1,20 @@
+# LaTeX / latexmk build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Built output (regenerate with `latexmk`)
+*.pdf
+
+# Editor / OS cruft
+*~
+*.swp
+.DS_Store
+
+# ats-check output
+build/

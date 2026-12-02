@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Guard against publishing personal data in this (public) repository.
+# Scans the git index (what would be committed/pushed), never the private/ submodule.
+#   tools/check-public            check tracked file contents and images
+#   tools/check-public --commits  also check every commit's author/committer email
+# Patterns are deliberately generic: listing real values here would publish them.
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+fail=0
+
+ALLOWED_EMAIL='(@users\.noreply\.github\.com|^noreply@github\.com|@example\.(com|org)|@latextemplates\.com)'
+
+emails=$(git grep --cached -IhoiE '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}' -- . ':!.gitmodules' | sort -u | grep -viE "$ALLOWED_EMAIL" || true)
+if [ -n "$emails" ]; then
+  echo "!! email-like strings in tracked files:"
+  git grep --cached -nIiE '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}' -- . ':!.gitmodules' | grep -viE "$ALLOWED_EMAIL" | sed 's/^/   /'
+  fail=1
+fi
+
+phones=$(git grep --cached -nIE '\+[0-9]{1,3}[ 0-9/().-]{7,}[0-9]' -- . || true)
+if [ -n "$phones" ]; then
+  echo "!! phone-number-like strings in tracked files:"; echo "$phones" | sed 's/^/   /'; fail=1
+fi
+
+images=$(git ls-files --cached -- '*.jpg' '*.jpeg' '*.JPG' '*.png' '*.PNG' '*.heic' '*.webp' '*.tif' '*.tiff')
+if [ -n "$images" ]; then
+  echo "!! image files tracked in the public repo (photos belong in private/):"; echo "$images" | sed 's/^/   /'; fail=1
+fi
+
+if [ "${1:-}" = "--commits" ]; then
+  bad=$(git log --all --format='%ae%n%ce' | sort -u | grep -viE "$ALLOWED_EMAIL" || true)
+  if [ -n "$bad" ]; then
+    echo "!! commits authored/committed with non-noreply emails:"; echo "$bad" | sed 's/^/   /'
+    echo "   set: git config user.email '<id>+<login>@users.noreply.github.com'"; fail=1
+  fi
+fi
+
+[ $fail = 0 ] && echo "check-public: ok" || echo "check-public: FAILED (personal data must go in private/)"
+exit $fail

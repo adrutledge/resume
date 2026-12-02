@@ -1,0 +1,269 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Wenneker Resume/CV
+% LaTeX Template
+% Version 1.1 (19/6/2016)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker (http://www.howtotex.com) with extensive modifications by 
+% Vel (vel@LaTeXTemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[a4paper,12pt]{memoir} % Font and paper size
+
+\input{structure.tex} % Include the file specifying document layout and packages
+
+% Personal details: private/personal.tex (private git submodule) when present,
+% otherwise the public placeholders. Force the public variant with `make public`.
+\ifdefined\cvpublic
+	\input{personal.example.tex}
+\else
+	\InputIfFileExists{private/personal.tex}{}{\input{personal.example.tex}}
+\fi
+
+%----------------------------------------------------------------------------------------
+%	PDF METADATA (read by ATS, recruiter tools, search, and PDF viewers)
+%	Keep the general role here; seniority belongs to individual positions.
+%----------------------------------------------------------------------------------------
+
+\hypersetup{
+	pdftitle={Andrea Rutledge - Site Reliability Engineer - CV},
+	pdfauthor={Andrea Rutledge},
+	pdfsubject={Curriculum Vitae: Site Reliability Engineer},
+	pdfkeywords={Site Reliability Engineer, SRE, DevOps, Platform Engineering, Linux, Networking, Observability, Grafana, CI/CD, GitHub Actions, Terraform, Docker, Kubernetes, Puppet, Salt, Python, Go, Bash, haproxy, nginx, Azure, GCP, Windows Server, On-Call, Security, ISO 27001, ISMS, Koblenz, Germany},
+	pdflang={en},
+	pdfdisplaydoctitle=true,
+	pdfcreator={LaTeX},
+	keeppdfinfo, % hyperxmp: keep Author/Keywords in the Info dictionary too
+}
+
+%----------------------------------------------------------------------------------------
+%	NAME AND CONTACT INFORMATION 
+%----------------------------------------------------------------------------------------
+
+\userinformation{ % Set the content that goes into the sidebar of each page
+\begin{flushright}
+\cvphoto
+\small % Smaller font size
+Andrea Rutledge \\ % Your name
+\cvemail
+\href{https://github.com/adrutledge}{Github: adrutledge} \\ % Your URL
+\cvphone
+\Sep % Some whitespace
+\cvaddress
+\vfill % Whitespace under this block to push it up under the photo
+
+\CVItem{Language}{
+\begin{itemize}
+  \item[\bluebullet]English: native
+  \item[\bluebullet]German: A1
+\end{itemize}
+}
+\CVItem{Familiarity}{
+\begin{itemize}
+  \item[\bluebullet]TrueNAS SCALE
+  \item[\bluebullet]InfluxDB et al
+\end{itemize}
+}
+\CVItem{Key}{
+  \begin{itemize}
+    \skillkey{1}{3 Years}
+    \skillkey{2}{5 Years}
+    \skillkey{3}{10 Years}
+    \skillkey{4}{20 Years}
+  \end{itemize}
+}
+\CVItem{DevOps}{
+  \begin{itemize}
+    \skill{4}{Linux}
+    \skill{2}{Docker}
+    \skill{2}{Kubernetes}
+    \skill{3}{GitHub Actions}
+    \skill{4}{Networking}
+    \skill{3}{Grafana}
+    \skill{2}{Terraform}
+    \skill{1}{Azure \& GCP}
+    \skill{3}{haproxy}
+    \skill{3}{nginx}
+    \skill{3}{Makefile}
+    \skill{4}{On-Call}
+    \skill{1}{Octopus}
+    \skill{4}{Windows Server}
+    \skill{3}{Ent. Storage}
+    \skill{3}{Server Security}
+	\end{itemize}
+}
+\CVItem{Programming}{
+  \begin{itemize}
+    \skill{2}{Go}
+    \skill{4}{bash}
+    \skill{3}{Python}
+    \skill{2}{Puppet}
+    \skill{3}{Salt}
+	\end{itemize}
+}
+
+\end{flushright}
+}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\userinformation % Print your information in the left column
+
+\framebreak % End of the first column
+
+%----------------------------------------------------------------------------------------
+%	HEADING
+%----------------------------------------------------------------------------------------
+
+\cvheading{Andrea Rutledge} % Large heading - your name
+
+\cvsubheading{Site Reliability Engineer} % Subheading - your occupation/specialization
+
+%----------------------------------------------------------------------------------------
+%	ABOUT ME
+%----------------------------------------------------------------------------------------
+
+\aboutme{About Me}{I am a Site Reliability Engineer (SRE) with a long career in the profession.  I have worked every part of the field from the small hosting company up to one of the highest traffic websites on the internet and I'm passionate about platform engineering: building the Kubernetes, Terraform, and CI/CD foundations that enable developers to work faster and smarter, backed by observability and the right indicators to measure.  You get what you measure.}
+
+%----------------------------------------------------------------------------------------
+%	EXPERIENCE
+%----------------------------------------------------------------------------------------
+
+\CVSection{Experience}
+
+%------------------------------------------------
+
+\CVItem{Oct 2026 - Dec 2026, \textit{Staff Site Reliability Engineer}, iits Consulting}{
+	\begin{itemize}
+		\item Built a prototype endpoint attestation service to verify device integrity in one week, using AI-assisted development (Claude)
+		\item Identified the ISO 27001 / ISMS requirements for the service by using Claude to gather and synthesize the relevant standards documentation
+		\item Supported a managed services client's infrastructure and operations
+		\item Built, operated, and maintained the managed services platform and its tooling on Kubernetes, Terraform, and CI/CD
+	\end{itemize}
+}
+
+%------------------------------------------------
+
+\CVItem{Aug 2018 - Mar 2026, \textit{Platform Engineer / Sr. Site Reliability Engineer}, Stack Overflow}{
+	\begin{itemize}
+		\item Built, operated, and maintained the internal platform and tooling: Kubernetes, Terraform-managed cloud infrastructure, and CI/CD pipelines
+		\item Worked with a diverse and geographically distributed team to manage the enterprise infrastructure for one of the highest traffic websites, \href{https://stackoverflow.com}{StackOverflow}
+		\item Replaced core networking hardware with no downtime, resulting in a better user experience and minimizing advertising losses
+		\item Migrated from on-prem to cloud utilizing Terraform and Octopus to improve flexibility, management, and the build and deploy process as well as reduce spend on hardware
+		\item Proactively managed security posture by monitoring critical software like haproxy for new CVEs managing updates and managing OS, hardware, and networking hardening settings with Puppet
+		\item Managed on-prem hardware through the entire lifecycle from servers to racks and everything in between
+		\item Created and maintained GitHub Action pipelines, creating the basic infrastructure for the development pipeline
+		\item Managed Grafana dashboards powered by custom metrics engine, ensuring minimum downtime and proactively identifying issues
+		\item Supported development and releases of \href{https://dnscontrol.org}{dnscontrol}
+	\end{itemize}
+}
+
+%------------------------------------------------
+
+\CVItem{Apr 2018 - Aug 2018, \textit{Sr. Site Reliability Engineer}, Xactly Corp}{
+	\begin{itemize}
+		\item Created Site Reliability Engineering team, setting standard and goals
+		\item Built rapid prototypes of a Docker-ized, cloud native deployment of applications to replace an hours long manual deployment process
+	\end{itemize}
+}
+
+%------------------------------------------------
+
+\clearpage % Start a new page
+
+\userinformation % Print your information in the left column
+
+\framebreak % End of the first column
+
+%------------------------------------------------
+
+\CVItem{Jan 2016 - Mar 2018, \textit{Sr. DevOps Engineer}, Mindspark Interactive}{
+	\begin{itemize}
+		\item Managed the infrastructure and development environment for a major advertising and search provider, \href{https://www.ask.com/}{ask.com}
+		\item Developed an API server for caching images for news stories using \href{https://openresty.org/}{OpenRESTy}
+		\item Implemented management of a hybrid cloud and on-prem infrastructure utilizing \href{https://saltproject.io/}{Salt} to automate builds and deployments
+	\end{itemize}
+}
+
+%------------------------------------------------
+
+\CVItem{Aug 2013 - Jun 2015, \textit{Systems Administrator}, AceInfo Solutions for NOAA}{
+	\begin{itemize}
+		\item Managed the infrastructure that ran the US government's \href{https://www.weather.gov/}{weather.gov} including standards for hardware upgrades
+		\item Reduced time for audits from weeks to hours utilizing \href{https://saltproject.io/}{Salt} to catalog, manage, enforce policy on, and audit our systems
+		\item Identified infrastructure and application issues around memory management and fragmentation, significantly reducing downtime
+		\item Implemented web server injection into sites for government shutdown notice, avoiding the need to take down important sites
+	\end{itemize}
+}
+
+%------------------------------------------------
+
+\CVItem{Jun 2008 - Mar 2012, Systems Administrator, GSI Hosting}{
+	\begin{itemize}
+		\item Worked first and second tier customer support issues
+		\item Managed servers running Windows, Linux, and Solaris
+		\item Managed hardware from a broad spectrum of vendors including Dell and HP
+		\item Managed system security to PCI DSS utilizing configuration management, hardware security modules, and other measures
+		\item Managed storage, database, and virtualization platforms including DAS, iSCSI, and multipath architectures
+		\item Responsible for physical security across two datacenters
+	\end{itemize}
+}
+
+%----------------------------------------------------------------------------------------
+%	INTERESTS
+%----------------------------------------------------------------------------------------
+
+\CVSection{Interests}
+
+%------------------------------------------------
+
+\CVItem{Professional}{Developer enablement, observability, privacy, performance, design}
+
+%------------------------------------------------
+
+\CVItem{Personal}{Programming, tabletop gaming, miniatures painting, cooking, languages}
+
+%------------------------------------------------
+
+\Sep % Extra whitespace after the end of a major section
+
+% Move references to bottom
+
+\vfill
+
+%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	REFERENCES
+%----------------------------------------------------------------------------------------
+
+\CVSection{References}
+
+\cvreferences
+
+\Sep % Extra whitespace after the end of a major section
+
+%----------------------------------------------------------------------------------------
+%
+%>ATTRIBUTIONS
+%
+\vfill
+\small
+This template was downloaded from: \href{http://www.LaTeXTemplates.com}{LaTeXTemplates} \\
+Original author: \href{http://www.howtotex.com}{Frits Wenneker} with extensive modifications by \href{vel@LaTeXTemplates.com}{Vel} \\
+License: \href{http://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0} \\
+
+\end{document}

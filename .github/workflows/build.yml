@@ -1,0 +1,77 @@
+# Builds the PUBLIC variant of the CV (no private/ submodule: placeholders for
+# photo, contact details and references), checks for leaked personal data, runs
+# the multi-extractor ATS check, and publishes the PDF.
+#
+# Never build the full CV here: artifacts and releases of a public repo are public.
+name: Build public CV
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    env:
+      PDFBOX_VERSION: "3.0.6"
+      PDFBOX_SHA1: e99940234dbd689c45274fadc0bec350272cf3ed
+    steps:
+      - name: Install tools (git, PDF text extractors)
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends \
+            git ca-certificates curl poppler-utils mupdf-tools \
+            default-jre-headless python3-pdfminer python3-pypdf
+          curl -fsSL -o /opt/pdfbox-app.jar \
+            "https://repo1.maven.org/maven2/org/apache/pdfbox/pdfbox-app/${PDFBOX_VERSION}/pdfbox-app-${PDFBOX_VERSION}.jar"
+          echo "${PDFBOX_SHA1}  /opt/pdfbox-app.jar" | sha1sum -c -
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: false   # private data stays private
+          fetch-depth: 0      # full history for the commit-email check
+
+      - name: Leak check (contents, images, commit emails)
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          tools/check-public --commits
+
+      - name: Build public CV
+        run: latexmk
+
+      - name: ATS check (strict)
+        env:
+          PDFBOX_JAR: /opt/pdfbox-app.jar
+          ATS_STRICT: "1"
+        run: tools/ats-check AndreaRutledge.pdf
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AndreaRutledge-public
+          path: AndreaRutledge.pdf
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AndreaRutledge-public
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" AndreaRutledge.pdf \
+            --repo "$GITHUB_REPOSITORY" --title "CV $GITHUB_REF_NAME" \
+            --notes "Public build of the CV (contact details and references on request)."

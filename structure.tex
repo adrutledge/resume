@@ -1,0 +1,118 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Wenneker Resume/CV
+% Structure Specification File
+% Version 1.1 (19/6/2016)
+%
+% This file has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Frits Wenneker (http://www.howtotex.com) with extensive modifications by 
+% Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\usepackage{XCharter} % Use the Bitstream Charter font
+\usepackage[utf8]{inputenc} % Required for inputting international characters
+\usepackage[T1]{fontenc} % Output font encoding for international characters
+
+% ATS / text extraction friendliness
+\input{glyphtounicode}\pdfgentounicode=1 % map glyphs (incl. ligatures) back to Unicode
+\pdfinterwordspaceon % emit real space characters between words, not just gaps
+\usepackage{ragged2e} % ragged-right text so hyphenation can be disabled cleanly
+\AtBeginDocument{\RaggedRight}
+\hyphenpenalty=10000 % never hyphenate: split words break ATS keyword matching
+\exhyphenpenalty=10000 % don't break lines at explicit hyphens either (on-prem, CI/CD)
+
+\usepackage[top=1cm,left=1cm,right=1cm,bottom=1cm]{geometry} % Modify margins
+
+\usepackage{graphicx} % Required for figures
+
+\let\cleartoevenpage\undefined % memoir and newer flowfram both define this
+\usepackage{flowfram} % Required for the multi-column layout
+
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref} % URLs
+\usepackage{hyperxmp} % Mirror \hypersetup metadata (title, author, keywords...) into XMP; no separate list
+
+\usepackage[usenames,dvipsnames]{xcolor} % Required for custom colours
+
+\usepackage{tikz} % Required for the horizontal rule
+
+\usepackage{enumitem} % Required for modifying lists
+\setlist{noitemsep,nolistsep} % Remove spacing within and around lists
+
+\usepackage{amssymb} % Required for filled box characters
+
+\setlength{\columnsep}{\baselineskip} % Set the spacing between columns
+
+% Define the left frame (sidebar)
+\newflowframe{0.2\textwidth}{\textheight}{0pt}{0pt}[left]
+\newlength{\LeftMainSep}
+\setlength{\LeftMainSep}{0.2\textwidth}
+\addtolength{\LeftMainSep}{1\columnsep}
+
+% Small static frame for the vertical line
+\newstaticframe{1.5pt}{\textheight}{\LeftMainSep}{0pt}
+
+% Content of the static frame with the vertical line
+\begin{staticcontents}{1}
+	\hfill
+	\tikz{\draw[loosely dotted,color=RoyalBlue,line width=1.5pt,yshift=0](0,0) -- (0,\textheight);}
+	\hfill\mbox{}
+\end{staticcontents}
+
+% Define the right frame (main body)
+\addtolength{\LeftMainSep}{1.5pt}
+\addtolength{\LeftMainSep}{1\columnsep}
+\newflowframe{0.7\textwidth}{\textheight}{\LeftMainSep}{0pt}[main01]
+
+\pagestyle{empty} % Disable all page numbering
+
+\setlength{\parindent}{0pt} % Stop paragraph indentation
+
+%----------------------------------------------------------------------------------------
+%	NEW COMMANDS
+%----------------------------------------------------------------------------------------
+
+\newcommand{\userinformation}[1]{\renewcommand{\userinformation}{#1}} % Define a new command for the CV user's information that goes into the left column
+
+\newcommand{\cvheading}[1]{{\Huge\bfseries\color{RoyalBlue} #1} \par\vspace{.6\baselineskip}} % New command for the CV heading
+\newcommand{\cvsubheading}[1]{{\Large\bfseries #1} \bigbreak} % New command for the CV subheading
+
+\newcommand{\Sep}{\vspace{1em}} % New command for the spacing between headings
+\newcommand{\SmallSep}{\vspace{0.5em}} % New command for the spacing within headings
+
+\newcommand{\aboutme}[2]{ % New command for the about me section
+	\textbf{\color{RoyalBlue} #1}~~#2\par\Sep
+}
+
+\newcommand{\CVSection}[1]{ % New command for the headings within sections
+	{\Large\textbf{#1}}\par
+	\SmallSep % Used for spacing
+}
+
+\newcommand{\CVItem}[2]{ % New command for the item descriptions
+	\textbf{\color{RoyalBlue} #1}\par
+	#2
+	\SmallSep % Used for spacing
+}
+
+\definecolor{brgreen}{rgb}{0.0, 0.26, 0.15}
+\newcommand{\bluebullet}{\textcolor{RoyalBlue}{$\circ$}~~} % New command for the blue bullets
+% Skill bars: drawn as vector graphics (not font glyphs), so text extraction
+% produces no junk characters. For ATS/screen readers, the skill name carries
+% /ActualText "Name (N+ years)", so the level survives extraction as plain words.
+\usepackage{accsupp}
+\newcommand{\brsquare}{\tikz[baseline=0pt]\fill[brgreen](0,0)rectangle(.6em,.6em);\hspace{.12em}}
+\newcommand{\skillbars}[1]{\foreach \i in {1,...,#1}{\brsquare}}
+\newcommand{\skillyears}[1]{\ifcase#1\or 3\or 5\or 10\or 20\fi}
+\newcommand{\skill}[2]{\item[\skillbars{#1}]\BeginAccSupp{method=plain,ActualText={#2 (\skillyears{#1}+ years)}}#2\EndAccSupp{}}
+% Legend: hidden from text extraction entirely (meaningless without the bars)
+\newcommand{\skillkey}[2]{\item[\skillbars{#1}]\BeginAccSupp{method=plain,ActualText={}}#2\EndAccSupp{}}

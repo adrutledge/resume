@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Extract text from the CV with several independent PDF parsers (stand-ins for
+# what ATS/recruiter tools use) and report how well the content survives.
+# Usage: tools/ats-check [file.pdf]     Output: build/ats/<extractor>.txt
+set -uo pipefail
+cd "$(dirname "$0")/.."
+PDF=${1:-AndreaRutledge.pdf}
+OUT=build/ats
+mkdir -p "$OUT"
+[ -f "$PDF" ] || { echo "missing $PDF (run: make pdf)" >&2; exit 1; }
+
+# System Python explicitly: Homebrew's python3 shadows it and lacks the libs.
+PY=/usr/bin/python3
+# PDFBox: $PDFBOX_JAR (standalone pdfbox-app jar, used in CI) or Fedora's packaged
+# jars. Fedora's /usr/bin/pdfbox launcher omits jars from its classpath, so call Java directly.
+if [ -n "${PDFBOX_JAR:-}" ]; then
+  PDFBOX=(java -jar "$PDFBOX_JAR")
+else
+  J=/usr/share/java
+  PDFBOX=(java -cp "$J/pdfbox-tools.jar:$J/pdfbox.jar:$J/pdfbox/pdfbox-io.jar:$J/fontbox.jar:$J/commons-logging.jar:$J/commons-io.jar:$J/picocli/picocli.jar:$J/pdfbox-debugger.jar" org.apache.pdfbox.tools.PDFBox)
+fi
+
+run() { # name, command...
+  local name=$1; shift
+  if "$@" > "$OUT/$name.txt" 2> "$OUT/$name.err"; then :; else
+    echo "!! $name failed (see $OUT/$name.err)" >&2; : > "$OUT/$name.txt"; fi
+}
+
+run poppler        pdftotext -enc UTF-8 "$PDF" -
+run poppler-layout pdftotext -enc UTF-8 -layout "$PDF" -
+run mupdf          mutool draw -q -F txt -o - "$PDF"
+run pdfbox         "${PDFBOX[@]}" export:text -i "$PDF" -console
+run pdfminer       "$PY" -I -c 'import sys; from pdfminer.high_level import extract_text; print(extract_text(sys.argv[1]))' "$PDF"
+run pypdf          "$PY" -I -W ignore -c 'import sys, pypdf; print("\n".join(p.extract_text() for p in pypdf.PdfReader(sys.argv[1]).pages))' "$PDF"
+
+# PDFBox prints a notice on stdout when writing to the console; drop it.
+sed -i '/^The encoding parameter is ignored/d' "$OUT/pdfbox.txt"
+
+# Document metadata: both the Info dictionary (what most tools read) and XMP.
+echo "Metadata:"
+for f in Title Author Subject Keywords; do
+  v=$(pdfinfo "$PDF" | sed -n "s/^$f: *//p")
+  printf '  %-9s %s\n' "$f" "${v:-!! MISSING from Info dictionary}"
+done
+xmp=$(pdfinfo -meta "$PDF")
+[[ $xmp == *"pdf:Keywords"* ]] && echo "  XMP       present" || echo "  XMP       !! missing"
+echo
+KEYWORDS=$(pdfinfo "$PDF" | sed -n 's/^Keywords: *//p')
+# ATS_STRICT=1: exit non-zero on extractor failure, junk, glued or hyphen-split words,
+# or missing metadata (used in CI).
+meta_missing=0
+for f in Title Author Subject Keywords; do pdfinfo "$PDF" | grep -q "^$f:" || meta_missing=1; done
+"$PY" -I tools/ats_report.py "$OUT" "$KEYWORDS" cv_15.tex; rc=$?
+if [ "${ATS_STRICT:-0}" = 1 ] && { [ $rc != 0 ] || [ $meta_missing = 1 ]; }; then
+  echo "ats-check: FAILED (strict)"; exit 1
+fi
