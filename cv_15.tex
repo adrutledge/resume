@@ -44,7 +44,7 @@
 	pdftitle={Andrea Rutledge - Site Reliability Engineer - CV},
 	pdfauthor={Andrea Rutledge},
 	pdfsubject={Curriculum Vitae: Site Reliability Engineer},
-	pdfkeywords={Site Reliability Engineer, SRE, DevOps, Platform Engineering, Linux, Networking, Observability, Grafana, CI/CD, GitHub Actions, Terraform, Docker, Kubernetes, Puppet, Salt, Python, Go, Bash, haproxy, nginx, Azure, GCP, Windows Server, MySQL, MariaDB, PostgreSQL, MS SQL, On-Call, Security, ISO 27001, ISMS, Koblenz, Germany},
+	pdfkeywords={Site Reliability Engineer, SRE, DevOps, Platform Engineering, Linux, Networking, Observability, Grafana, CI/CD, GitHub Actions, Terraform, Docker, Kubernetes, ArgoCD, Helm, Datadog, SLOs, Puppet, Salt, Python, Go, Bash, haproxy, nginx, Azure, GCP, Windows Server, MySQL, MariaDB, PostgreSQL, MS SQL, On-Call, Security, ISO 27001, ISMS, Koblenz, Germany},
 	pdflang={en},
 	pdfdisplaydoctitle=true,
 	pdfcreator={LaTeX},
@@ -81,6 +81,7 @@ Andrea Rutledge \\ % Your name
   \item[\bluebullet]MySQL/MariaDB
   \item[\bluebullet]PostgreSQL
   \item[\bluebullet]MS SQL
+  \item[\bluebullet]ArgoCD / Helm
 \end{itemize}
 }
 \CVItem{Key}{
@@ -145,7 +146,7 @@ Andrea Rutledge \\ % Your name
 %	ABOUT ME
 %----------------------------------------------------------------------------------------
 
-\aboutme{About Me}{I am a Site Reliability Engineer (SRE) with a long career in the profession.  I have worked every part of the field from the small hosting company up to one of the highest traffic websites on the internet and I'm passionate about platform engineering: building the Kubernetes, Terraform, and CI/CD foundations that enable developers to work faster and smarter, backed by observability and the right indicators to measure.  You get what you measure.}
+\aboutme{About Me}{I am a Site Reliability Engineer (SRE) with a long career in the profession.  I have worked every part of the field from the small hosting company up to one of the highest traffic websites on the internet and I'm passionate about platform engineering: building the Kubernetes, Terraform, and CI/CD foundations that enable developers to work faster and smarter, backed by observability, SLOs, and error budgets.  You get what you measure.}
 
 %----------------------------------------------------------------------------------------
 %	EXPERIENCE
@@ -175,7 +176,7 @@ Andrea Rutledge \\ % Your name
 		\item Proactively managed security posture by monitoring critical software like haproxy for new CVEs managing updates and managing OS, hardware, and networking hardening settings with Puppet
 		\item Managed on-prem hardware through the entire lifecycle from servers to racks and everything in between
 		\item Created and maintained GitHub Action pipelines, creating the basic infrastructure for the development pipeline
-		\item Managed Grafana dashboards powered by custom metrics engine, ensuring minimum downtime and proactively identifying issues
+		\item Managed Grafana dashboards powered by custom metrics engine, plus logs and traces in Datadog, ensuring minimum downtime and proactively identifying issues
 		\item Supported development and releases of \href{https://dnscontrol.org}{dnscontrol}
 	\end{itemize}
 }
