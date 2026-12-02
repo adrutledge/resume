@@ -18,7 +18,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: texlive/texlive:latest
+    # Pinned by digest for reproducible builds (TeX Live updates can break the
+    # template, e.g. the memoir/flowfram \cleartoevenpage clash). To update:
+    #   curl -s https://hub.docker.com/v2/repositories/texlive/texlive/tags/latest-full | jq -r .digest
+    # Once TeX Live 2026 is frozen, TL2026-historic is a stable alternative.
+    container: texlive/texlive:latest-full@sha256:ce355cafd3d8680c7534aee5a55c7218de64570b03dba5ae80f63183cf041999
     env:
       PDFBOX_VERSION: "3.0.6"
       PDFBOX_SHA1: e99940234dbd689c45274fadc0bec350272cf3ed
