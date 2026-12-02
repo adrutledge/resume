@@ -44,7 +44,7 @@
 	pdftitle={Andrea Rutledge - Site Reliability Engineer - CV},
 	pdfauthor={Andrea Rutledge},
 	pdfsubject={Curriculum Vitae: Site Reliability Engineer},
-	pdfkeywords={Site Reliability Engineer, SRE, DevOps, Platform Engineering, Linux, Networking, Observability, Grafana, CI/CD, GitHub Actions, Terraform, Docker, Kubernetes, ArgoCD, Helm, Datadog, SLOs, Puppet, Salt, Python, Go, Bash, haproxy, nginx, Azure, GCP, Windows Server, MySQL, MariaDB, PostgreSQL, MS SQL, On-Call, Security, ISO 27001, ISMS, Koblenz, Germany},
+	pdfkeywords={Site Reliability Engineer, SRE, DevOps, Platform Engineering, Linux, Networking, Observability, Grafana, CI/CD, GitHub Actions, Terraform, Docker, Kubernetes, ArgoCD, Helm, GitOps, Datadog, SLOs, Puppet, Salt, Python, Go, Bash, haproxy, nginx, Azure, GCP, Windows Server, MySQL, MariaDB, PostgreSQL, MS SQL, On-Call, Security, ISO 27001, ISMS, Koblenz, Germany},
 	pdflang={en},
 	pdfdisplaydoctitle=true,
 	pdfcreator={LaTeX},
@@ -55,8 +55,9 @@
 %	NAME AND CONTACT INFORMATION 
 %----------------------------------------------------------------------------------------
 
-\userinformation{ % Set the content that goes into the sidebar of each page
-\begin{flushright}
+% Sidebar: the contact block repeats on every page; page 1 adds languages and
+% skill levels, page 2 adds technologies (so nothing is repeated, ATS included).
+\newcommand{\cvcontactblock}{%
 \cvphoto
 \small % Smaller font size
 Andrea Rutledge \\ % Your name
@@ -66,22 +67,16 @@ Andrea Rutledge \\ % Your name
 \href{\cvreleaseurl}{CV \cvversion} \\ % Links to the latest release
 \Sep % Some whitespace
 \cvaddress
-\vfill % Whitespace under this block to push it up under the photo
+}
 
+\newcommand{\sidebarone}{%
+\begin{flushright}
+\cvcontactblock
+\vfill % Push the rest down under the contact block
 \CVItem{Language}{
 \begin{itemize}
   \item[\bluebullet]English: native
   \item[\bluebullet]German: A1
-\end{itemize}
-}
-\CVItem{Familiarity}{
-\begin{itemize}
-  \item[\bluebullet]TrueNAS SCALE
-  \item[\bluebullet]InfluxDB et al
-  \item[\bluebullet]MySQL/MariaDB
-  \item[\bluebullet]PostgreSQL
-  \item[\bluebullet]MS SQL
-  \item[\bluebullet]ArgoCD / Helm
 \end{itemize}
 }
 \CVItem{Key}{
@@ -126,11 +121,48 @@ Andrea Rutledge \\ % Your name
 \end{flushright}
 }
 
+\newcommand{\sidebartwo}{%
+\begin{flushright}
+\cvcontactblock
+\vfill
+\CVItem{Databases}{
+\begin{itemize}
+  \item[\bluebullet]MySQL/MariaDB
+  \item[\bluebullet]PostgreSQL
+  \item[\bluebullet]MS SQL
+\end{itemize}
+}
+\CVItem{Observability}{
+\begin{itemize}
+  \item[\bluebullet]Datadog
+  \item[\bluebullet]InfluxDB
+\end{itemize}
+}
+\CVItem{GitOps}{
+\begin{itemize}
+  \item[\bluebullet]ArgoCD
+  \item[\bluebullet]Helm
+\end{itemize}
+}
+\CVItem{Config Management}{
+\begin{itemize}
+  \item[\bluebullet]Puppet
+  \item[\bluebullet]Salt
+\end{itemize}
+}
+\CVItem{Storage}{
+\begin{itemize}
+  \item[\bluebullet]TrueNAS SCALE
+\end{itemize}
+}
+\end{flushright}
+}
+
 %----------------------------------------------------------------------------------------
 
 \begin{document}
 
-\userinformation % Print your information in the left column
+\sidebarone % Sidebar for page 1
 
 \framebreak % End of the first column
 
@@ -194,7 +226,7 @@ Andrea Rutledge \\ % Your name
 
 \clearpage % Start a new page
 
-\userinformation % Print your information in the left column
+\sidebartwo % Sidebar for page 2
 
 \framebreak % End of the first column
 

@@ -58,7 +58,7 @@ for f in sorted(out_dir.glob("*.txt")):
     glued = re.findall(r"[A-Za-z]{25,}", text)  # words run together (missing spaces)
     hyphen_breaks = re.findall(r"(\w+)-\n\s*([a-z]\w*)", text)
     i_exp = flat.find("experience")
-    i_skill = flat.find("familiarity")  # sidebar heading
+    i_skill = flat.find("language")  # page-1 sidebar heading
     if i_exp < 0 or i_skill < 0:
         order = "?"
     else:
