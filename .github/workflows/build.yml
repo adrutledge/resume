@@ -37,7 +37,7 @@ jobs:
             "https://repo1.maven.org/maven2/org/apache/pdfbox/pdfbox-app/${PDFBOX_VERSION}/pdfbox-app-${PDFBOX_VERSION}.jar"
           echo "${PDFBOX_SHA1}  /opt/pdfbox-app.jar" | sha1sum -c -
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: false   # private data stays private
           fetch-depth: 0      # full history for the commit-email check
