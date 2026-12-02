@@ -113,6 +113,8 @@
 \newcommand{\brsquare}{\tikz[baseline=0pt]\fill[brgreen](0,0)rectangle(.6em,.6em);\hspace{.12em}}
 \newcommand{\skillbars}[1]{\foreach \i in {1,...,#1}{\brsquare}}
 \newcommand{\skillyears}[1]{\ifcase#1\or 3\or 5\or 10\or 20\fi}
-\newcommand{\skill}[2]{\item[\skillbars{#1}]\BeginAccSupp{method=plain,ActualText={#2 (\skillyears{#1}+ years)}}#2\EndAccSupp{}}
+% \skill[full name for ATS]{level}{display name}: the optional argument expands an
+% abbreviation in the /ActualText (e.g. \skill[Config Management]{3}{Config Mgmt}).
+\newcommand{\skill}[3][]{\item[\skillbars{#2}]\BeginAccSupp{method=plain,ActualText={\if\relax\detokenize{#1}\relax #3\else #1\fi\space(\skillyears{#2}+ years)}}#3\EndAccSupp{}}
 % Legend: hidden from text extraction entirely (meaningless without the bars)
 \newcommand{\skillkey}[2]{\item[\skillbars{#1}]\BeginAccSupp{method=plain,ActualText={}}#2\EndAccSupp{}}

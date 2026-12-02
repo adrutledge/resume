@@ -13,8 +13,8 @@ keywords = [k.strip() for k in keywords_arg.split(",") if k.strip()]
 # Expected skill lines come from the \skill{level}{name} macros in the source.
 YEARS = {"1": "3", "2": "5", "3": "10", "4": "20"}
 skills = [
-    f"{name.replace(chr(92) + '&', '&')} ({YEARS[lvl]}+ years)"
-    for lvl, name in re.findall(r"\\skill\{(\d)\}\{([^}]*)\}", tex_path.read_text())
+    f"{(full or name).replace(chr(92) + '&', '&')} ({YEARS[lvl]}+ years)"
+    for full, lvl, name in re.findall(r"\\skill(?:\[([^\]]*)\])?\{(\d)\}\{([^}]*)\}", tex_path.read_text())
 ]
 
 m = re.search(r"\\newcommand\{\\cvreleaseurl\}\{([^}]*)\}", tex_path.read_text())
