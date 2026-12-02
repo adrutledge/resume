@@ -8,7 +8,7 @@ name: Build public CV
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]*"]   # YYYY-MM-DD[.N]
   pull_request:
   workflow_dispatch:
 
@@ -27,7 +27,7 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends \
-            git ca-certificates curl poppler-utils mupdf-tools \
+            git make ca-certificates curl poppler-utils mupdf-tools \
             default-jre-headless python3-pdfminer python3-pypdf
           curl -fsSL -o /opt/pdfbox-app.jar \
             "https://repo1.maven.org/maven2/org/apache/pdfbox/pdfbox-app/${PDFBOX_VERSION}/pdfbox-app-${PDFBOX_VERSION}.jar"
@@ -44,7 +44,7 @@ jobs:
           tools/check-public --commits
 
       - name: Build public CV
-        run: latexmk
+        run: make pdf   # version stamp from the tag, or last commit date + (draft)
 
       - name: ATS check (strict)
         env:
@@ -59,7 +59,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/20')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -73,5 +73,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" AndreaRutledge.pdf \
-            --repo "$GITHUB_REPOSITORY" --title "CV $GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" --title "CV version $GITHUB_REF_NAME" \
             --notes "Public build of the CV (contact details and references on request)."

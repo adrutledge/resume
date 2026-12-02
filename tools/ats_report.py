@@ -17,6 +17,9 @@ skills = [
     for lvl, name in re.findall(r"\\skill\{(\d)\}\{([^}]*)\}", tex_path.read_text())
 ]
 
+m = re.search(r"\\newcommand\{\\cvreleaseurl\}\{([^}]*)\}", tex_path.read_text())
+release_url = m.group(1) if m else None
+
 ALLOWED_NON_ASCII = set("äöüÄÖÜßéèáàíóúñç’‘“”–—•◦…·")
 
 
@@ -45,12 +48,13 @@ for f in sorted(out_dir.glob("*.txt")):
     text = f.read_text(errors="replace")
     flat = norm(text)
     if not flat:
-        rows.append((f.stem, "FAILED", "", "", "", "", "", ""))
+        rows.append((f.stem, "FAILED", "", "", "", "", "", "", ""))
         problems += 1
         continue
     junk = junk_chars(text) + re.findall(r"\(cid:\d+\)", text)
     skills_ok = sum(norm(s) in flat for s in skills)
     missing_kw = [k for k in keywords if norm(k) not in flat]
+    url_ok = release_url is None or release_url in text  # must survive unbroken, on one line
     glued = re.findall(r"[A-Za-z]{25,}", text)  # words run together (missing spaces)
     hyphen_breaks = re.findall(r"(\w+)-\n\s*([a-z]\w*)", text)
     i_exp = flat.find("experience")
@@ -63,13 +67,14 @@ for f in sorted(out_dir.glob("*.txt")):
         f.stem,
         "ok" if not junk else f"{len(junk)} junk",
         str(len(glued)),
+        "ok" if url_ok else "BROKEN",
         f"{skills_ok}/{len(skills)}",
         f"{len(keywords) - len(missing_kw)}/{len(keywords)}",
         str(len(hyphen_breaks)),
         order,
         "yes" if flat.startswith("andrea rutledge") else "no",
     ))
-    problems += bool(junk or hyphen_breaks or glued)
+    problems += bool(junk or hyphen_breaks or glued or not url_ok)
     if junk or missing_kw or hyphen_breaks or glued:
         d = [f"[{f.stem}]"]
         if junk:
@@ -82,7 +87,7 @@ for f in sorted(out_dir.glob("*.txt")):
             d.append("  hyphen-split words: " + ", ".join(sorted({f"{a}-{b}" for a, b in hyphen_breaks})))
         details.append("\n".join(d))
 
-head = ("extractor", "chars", "glued words", "skill yrs", "kw in text", "hyph.splits", "column order", "name 1st")
+head = ("extractor", "chars", "glued words", "release url", "skill yrs", "kw in text", "hyph.splits", "column order", "name 1st")
 widths = [max(len(str(r[i])) for r in rows + [head]) for i in range(len(head))]
 fmt = "  ".join(f"{{:<{w}}}" for w in widths)
 print(fmt.format(*head))

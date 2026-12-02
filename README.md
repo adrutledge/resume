@@ -42,6 +42,21 @@ numbers, if image files are tracked, or (with `--commits`) if any commit uses a
 non-noreply email. It runs as a pre-commit and pre-push hook (enabled with
 `make setup`) and in CI.
 
+## Versions and releases
+
+Releases are tagged with the date: `YYYY-MM-DD`, or `YYYY-MM-DD.2` for a second
+release on the same day. The version is stamped into the CV, both in the sidebar
+(linking to the latest release) and in the footer, which also shows the
+[latest release](../../releases/latest) URL:
+
+- **HEAD on a release tag, no uncommitted changes:** `2026-12-02`
+- **Anything else:** the last commit's date plus `(draft)`
+
+```sh
+git tag 2026-12-02 && git push origin main --tags   # CI publishes the public PDF as a release
+make                                                # your full PDF, stamped 2026-12-02
+```
+
 ## ATS check
 
 `make ats-check` extracts the PDF's text with poppler (default and `-layout`),
@@ -55,6 +70,7 @@ and reports:
 - metadata keywords present in the text
 - hyphen-split words
 - column reading order
+- whether the release URL comes through intact
 
 The skill bars are drawn with TikZ, so they produce no junk characters. Each
 skill carries a PDF `/ActualText` of the form "Skill (N+ years)", so parsers that

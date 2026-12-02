@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Print the CV version and write it to version.tex (only if it changed, so latexmk
+# rebuilds exactly when the version changes).
+#   HEAD tagged YYYY-MM-DD[.N] and clean  -> 2026-12-02
+#   anything else                         -> 2026-12-02 (draft)   [last commit date]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tag=$(git describe --tags --exact-match --match '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' HEAD 2>/dev/null || true)
+dirty=$(git status --porcelain --untracked-files=no 2>/dev/null || true)
+if [ -n "$tag" ] && [ -z "$dirty" ]; then
+  version=$tag
+else
+  version="$(git log -1 --format=%cs 2>/dev/null || date +%F) (draft)"
+fi
+new="\\def\\cvversion{$version}"
+[ -f version.tex ] && [ "$(cat version.tex)" = "$new" ] || printf '%s\n' "$new" > version.tex
+echo "$version"
