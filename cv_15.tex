@@ -225,12 +225,14 @@ Andrea Rutledge \\ % Your name
 \CVItem{Aug 2018 - Mar 2026, \textit{Platform Engineer / Sr. Site Reliability Engineer}, Stack Overflow}{
 	\begin{itemize}
 		\item Built, operated, and maintained the internal platform and tooling: Kubernetes, Terraform-managed cloud infrastructure, and CI/CD pipelines
-		\item Worked with a diverse and geographically distributed team to manage the enterprise infrastructure for one of the highest traffic websites, \href{https://stackoverflow.com}{StackOverflow}
+		\item Part of a distributed team running the infrastructure of \href{https://stackoverflow.com}{StackOverflow}, one of the highest traffic websites
+		\item Helped design a server-side compositing engine (a crash project) enabling a strangler-fig migration behind one page endpoint
+		\item Chose and built the shared NFS storage for an experimental bare-metal Kubernetes cluster, configuring the Dell storage appliance
 		\item Replaced core networking hardware with no downtime, resulting in a better user experience and minimizing advertising losses
 		\item Migrated from on-prem to cloud utilizing Terraform and Octopus to improve flexibility, management, and the build and deploy process as well as reduce spend on hardware
 		\item Proactively managed security posture by monitoring critical software like haproxy for new CVEs managing updates and managing OS, hardware, and networking hardening settings with Puppet
 		\item Managed on-prem hardware through the entire lifecycle from servers to racks and everything in between
-		\item Created and maintained GitHub Action pipelines, creating the basic infrastructure for the development pipeline
+		\item Designed the CI/CD architecture and built its GitHub Actions pipelines
 		\item Managed Grafana dashboards powered by custom metrics engine, plus logs and traces in Datadog, ensuring minimum downtime and proactively identifying issues
 		\item Supported development and releases of \href{https://dnscontrol.org}{dnscontrol}
 	\end{itemize}
@@ -257,9 +259,9 @@ Andrea Rutledge \\ % Your name
 
 \CVItem{Jan 2016 - Mar 2018, \textit{Sr. DevOps Engineer}, Mindspark Interactive}{
 	\begin{itemize}
-		\item Managed the infrastructure and development environment for a major advertising and search provider, \href{https://www.ask.com/}{ask.com}
-		\item Developed an API server for caching images for news stories using \href{https://openresty.org/}{OpenRESTy}
-		\item Implemented management of a hybrid cloud and on-prem infrastructure utilizing \href{https://saltproject.io/}{Salt} to automate builds and deployments
+		\item Managed the infrastructure and development environment for \href{https://www.ask.com/}{ask.com}, and designed its CI/CD architecture and the system architecture for moving its custom Java search application to the cloud
+		\item Designed and built an \href{https://openresty.org/}{OpenResty} thumbnail API for news stories
+		\item Architected the \href{https://saltproject.io/}{Salt} infrastructure managing a hybrid cloud and on-prem environment, automating builds and deployments
 	\end{itemize}
 }
 
@@ -268,7 +270,7 @@ Andrea Rutledge \\ % Your name
 \CVItem{Aug 2013 - Jun 2015, \textit{Systems Administrator}, AceInfo Solutions for NOAA}{
 	\begin{itemize}
 		\item Managed the infrastructure that ran the US government's \href{https://www.weather.gov/}{weather.gov} including standards for hardware upgrades
-		\item Reduced time for audits from weeks to hours utilizing \href{https://saltproject.io/}{Salt} to catalog, manage, enforce policy on, and audit our systems
+		\item Architected the \href{https://saltproject.io/}{Salt} infrastructure for configuration, policy enforcement, and auditing, cutting audits from weeks to hours
 		\item Identified infrastructure and application issues around memory management and fragmentation, significantly reducing downtime
 		\item Implemented web server injection into sites for government shutdown notice, avoiding the need to take down important sites
 	\end{itemize}
